@@ -39,7 +39,7 @@ default=(
   icon.color=0xffffffff
   label.color=0xffffffff
   icon.padding_left=10
-  icon.padding_right=5
+  icon.padding_right=2
   label.padding_left=5
   label.padding_right=10
   label.font.size=12
@@ -81,7 +81,7 @@ done
 # only the properties deviating from the current defaults need to be set
 
 sketchybar --add item chevron left \
-           --set chevron icon= padding_right=0 background.drawing=off label.drawing=off \
+           --set chevron icon= padding_right=0 icon.padding_right=6 background.drawing=off label.drawing=off \
            --add item front_app left \
            --set front_app padding_left=0 background.drawing=off \
               icon.drawing=on \
@@ -157,21 +157,51 @@ sketchybar --add item clock right \
            --set clock update_freq=5 \
                 label.padding_left=2 \
                 icon.padding_left=2 \
+                icon.padding_right=5 \
                 script="$PLUGIN_DIR/clock.sh" \
-           --add item volume right \
-           --set volume script="$PLUGIN_DIR/volume.sh" \
-           --subscribe volume volume_change \
            --add item battery right \
            --set battery update_freq=120 script="$PLUGIN_DIR/battery.sh" \
            --subscribe battery system_woke power_source_change
 
-sketchybar --add item wifi right \
-           --set wifi update_freq=15 \
-                      icon.padding_right=8 \
-                      label.drawing=off \
-                      click_script="open 'x-apple.systempreferences:com.apple.wifi-settings-extension'" \
-                      script="$PLUGIN_DIR/wifi.sh" \
-           --subscribe wifi wifi_change \
+sketchybar --add alias "TextInputMenuAgent,Item-0" right \
+	--add event input_change "AppleSelectedInputSourcesChangedNotification" \
+	--rename "TextInputMenuAgent,Item-0" input_alias \
+	--set input_alias icon.drawing=on \
+    label.drawing=off \
+    alias.color=0xFFffffff \
+    background.padding_right=0 \
+    background.padding_left=0 \
+    icon.padding_left=0 \
+    icon.padding_right=0 \
+    label.padding_left=0 \
+    label.padding_right=0 \
+    padding_right=2 \
+    padding_left=2 \
+  --subscribe input_alias input_change system_woke
+
+sketchybar --add alias "Control Center,WiFi" right \
+    --rename "Control Center,WiFi" wifi_alias \
+    --set wifi_alias icon.drawing=on \
+      label.drawing=off \
+      alias.color=0xFFffffff \
+      padding_left=5 \
+      icon.padding_left=0 \
+      icon.padding_right=0 \
+      label.padding_left=0 \
+      label.padding_right=0 \
+      padding_left=2 \
+      padding_right=2 \
+    --subscribe wifi_alias wifi_change
+
+sketchybar --add alias "Control Center,Sound" right \
+	--rename "Control Center,Sound" volume_alias \
+	--set volume_alias icon.drawing=off \
+	label.drawing=off \
+	alias.color=0xFFffffff \
+  icon.padding_left=0 \
+  icon.padding_right=0 \
+  label.padding_left=0 \
+  label.padding_right=0 \
 
 # memory
 sketchybar --add item memory right                                    \

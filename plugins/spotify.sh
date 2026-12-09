@@ -20,6 +20,12 @@ on run argv
         set shuffling to true
         play track playlistURI
     end tell
+
+    delay 0.5
+
+    tell application "System Events"
+        set visible of process "Spotify" to false
+    end tell
 end run
 EOF
 }
